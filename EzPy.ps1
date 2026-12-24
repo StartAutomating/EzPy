@@ -131,7 +131,14 @@ $pyBlock = [PSCustomObject]$pyBlock |
         param()
         # Any custom arguments are passed directly
         $pyArgs = @(if ($args.Length) {
-            $args
+            $unrolled = @($args) | . { process { $_ }}
+            # If the first argument is not -,
+            if ('-' -ne $unrolled[0]) {
+                '-' # make it so.
+                $unrolled
+            } else {
+                $unrolled
+            }
         } else {
             # if none were provided, and the object has arguments
             # use them
