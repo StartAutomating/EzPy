@@ -127,15 +127,25 @@ $pyBlock = [PSCustomObject]$pyBlock |
             ':{1,}\s{0,}$', ':' -join 
             [Environment]::NewLine        
     } |
-    Add-Member ScriptMethod Invoke -Force -PassThru -Value {
+    Add-Member ScriptMethod Invoke -Force -PassThru -Value {        
         param()
-        $pyArgs = @(foreach ($arg in $this.Arguments) {
-            if ($arg -isnot [string]) {
-                ConvertTo-Json -InputObject $arg -Depth 100
-            } else {
-                $arg
+        # Any custom arguments are passed directly
+        $pyArgs = @(if ($args.Length) {
+            $args
+        } else {
+            # if none were provided, and the object has arguments
+            # use them
+            foreach ($arg in $this.Arguments) {
+                # if the argument is not a string                
+                if ($arg -isnot [string]) {
+                    # convert it to json
+                    ConvertTo-Json -InputObject $arg -Depth 100
+                } else {
+                    # otherwise pass thru the argument
+                    $arg
+                }
             }
-        })
+        })        
         "$this" | python @pyArgs
     } 
 
