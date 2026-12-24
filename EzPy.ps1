@@ -39,7 +39,7 @@
         )
     ) -Invoke
 #>
-[Alias('Invoke-EzPy', 'iezpy', 'EasyPy')]
+[Alias('Invoke-EzPy', 'iezpy', 'EasyPy', 'Invoke-Python', 'Invoke-EasyPy')]
 [CmdletBinding(PositionalBinding=$false)]
 param(
 # One or more blocks
